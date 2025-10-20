@@ -5,6 +5,7 @@ const digits = document.querySelectorAll('.digit');
 const screen = document.getElementById('screen');
 const operators = document.querySelectorAll('.operator');
 const equal = document.getElementById('equal')
+let result = '';
 
 function sum(a, b) {
     return a + b;
@@ -30,11 +31,11 @@ function operate(a, b, operator) {
     switch (operator) {
         case '+':
             return sum(a, b);
-        case '-':
+        case '−':
             return subtract(a, b);
-        case '*':
+        case '×':
             return multiply(a, b);
-        case '/':
+        case '÷':
             return divide(a, b);
         default:
             return "Error: Invalid operator";
@@ -51,12 +52,13 @@ function displayDigits() {
             }
             screen.textContent += digit.textContent;
             console.log("operacion especial: " + operator)
-            operator === '' ? fisrtNum += digit.textContent : secondNum += digit.textContent;
-            // console.log(`${fisrtNum += digit.textContent}`)
-            // if (operator === ''){
-            //     fisrtNum+=digit.textContent;
-                
-            // }
+            // operator === '' ? fisrtNum += digit.textContent : secondNum += digit.textContent;
+            if(operator === '' && result === ''){
+                fisrtNum += digit.textContent
+            }else {
+                secondNum += digit.textContent;
+            }
+            
         });
     });
 }
@@ -72,11 +74,13 @@ function displayOpertaros() {
 
 equal.addEventListener('click', () => {
     if (operator && secondNum) {
-        const result = operate(parseFloat(fisrtNum), parseFloat(secondNum), operator);
+        result = operate(parseFloat(fisrtNum), parseFloat(secondNum), operator);
         screen.textContent = result;
+        fisrtNum = result;
 
     }
     operator='';
+    secondNum='';
 }
 );
 

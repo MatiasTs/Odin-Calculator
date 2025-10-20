@@ -88,8 +88,8 @@ clear.addEventListener('click', () => {
     secondNum = '';
     result = '';
     operator = '';
-    screen.textContent = '';
-    past.textContent = '';
+    screen.textContent = 0;
+    past.textContent = 0;
 })
 
 equal.addEventListener('click', () => {

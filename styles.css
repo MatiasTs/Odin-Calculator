@@ -24,7 +24,8 @@ body {
   flex-direction: column;
   padding: 10px;
   background-color: #fff;
-  max-width: 500px;
+  max-width: 400px;
+  border-radius: 3px;
   
 }
 
@@ -36,6 +37,7 @@ body {
   padding: 10px;
   border: none;
   outline: none;
+  overflow: scroll;
 }
 
 #past{
@@ -47,6 +49,8 @@ body {
   border: none;
   outline: none; 
   color: #727377;
+  overflow: scroll;
+
 }
 
 .keys {

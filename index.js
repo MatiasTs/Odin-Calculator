@@ -1,11 +1,12 @@
 let fisrtNum='';
 let secondNum='';
 let operator = '';
+let result = '';
 const digits = document.querySelectorAll('.digit');
 const screen = document.getElementById('screen');
 const operators = document.querySelectorAll('.operator');
-const equal = document.getElementById('equal')
-let result = '';
+const equal = document.getElementById('equal');
+const clear = document.querySelector('.clear');
 
 function sum(a, b) {
     return a + b;
@@ -24,7 +25,11 @@ function divide(a, b) {
         return "Error: Division by zero";
     }
     return a / b;
-}   
+}
+
+function porcentaje(a, b){
+    return (a*b) / 100;
+}
 
 function operate(a, b, operator) {
     console.log(`firsNum: ${a}   secondNum:${b} operator:${operator}`)
@@ -37,6 +42,8 @@ function operate(a, b, operator) {
             return multiply(a, b);
         case '÷':
             return divide(a, b);
+        case '%':
+            return porcentaje(a, b);
         default:
             return "Error: Invalid operator";
     }
@@ -71,6 +78,14 @@ function displayOpertaros() {
         })
     })
 }
+
+clear.addEventListener('click', () => {
+    fisrtNum = '';
+    secondNum = '';
+    result = '';
+    operator = '';
+    screen.textContent = '';
+})
 
 equal.addEventListener('click', () => {
     if (operator && secondNum) {

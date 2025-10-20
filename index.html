@@ -1,13 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Calculator</title>
-</head>
-<body>
-    
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main
+      class="main"
+      role="application"
+      aria-label="Calculadora minimalista"
+    >
+    <div class="calculator">
+
+      <section class="display" aria-live="polite">
+        <!-- <div class="prev" aria-hidden="true">0</div> -->
+        <div class="current" id="screen">0</div>
+      </section>
+
+      <section class="keys" role="group" aria-label="Teclado de la calculadora">
+        <!-- Primera fila -->
+        <button class="btn--secondary" aria-label="Limpiar">C</button>
+        <button class="btn--secondary" aria-label="Division">÷</button>
+        <button class="btn--secondary" aria-label="Multiplicar">×</button>
+        <button class="btn--secondary" aria-label="Restar">−</button>
+
+        <!-- Números -->
+        <button class="digit">7</button>
+        <button class="digit">8</button>
+        <button class="digit">9</button>
+        <button aria-label="Sumar" class="btn--secondary">+</button>
+
+        <button class="digit">4</button>
+        <button class="digit">5</button>
+        <button class="digit">6</button>
+        <button class="btn--secondary">%</button>
+
+        <button class="digit">1</button>
+        <button class="digit">2</button>
+        <button class="digit">3</button>
+        <button class="btn--secondary">.</button>
+        <button class="btn--accent btn--wide" aria-label="Igual">=</button>
+
+        <button class="btn--wide">0</button>
+      </section>
+    </div>
+    </main>
 
     <script src="index.js"></script>
-</body>
+  </body>
 </html>

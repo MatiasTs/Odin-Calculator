@@ -1,6 +1,8 @@
-let fisrtNaum;
+let fisrtNum;
 let secondNum;
 let operator;
+const digits = document.querySelectorAll('.digit');
+const screen = document.getElementById('screen');
 
 function sum(a, b) {
     return a + b;
@@ -36,4 +38,20 @@ function operate(a, b, operator) {
     }
 }
 
+function displayDigits() {
+    digits.forEach((digit) => {
+        digit.addEventListener('click', () => {
+            if (screen.textContent === '0') {
+                screen.textContent = '';
+            }
+            screen.textContent += digit.textContent;
+            fisrtNum = screen.textContent;
+            
+        });
+    });
+}
+
+displayDigits();
+
 console.log(operate(4, 2, '-'));
+

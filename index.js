@@ -1,8 +1,10 @@
-let fisrtNum;
-let secondNum;
-let operator;
+let fisrtNum='';
+let secondNum='';
+let operator = '';
 const digits = document.querySelectorAll('.digit');
 const screen = document.getElementById('screen');
+const operators = document.querySelectorAll('.operator');
+const equal = document.getElementById('equal')
 
 function sum(a, b) {
     return a + b;
@@ -24,6 +26,7 @@ function divide(a, b) {
 }   
 
 function operate(a, b, operator) {
+    console.log(`firsNum: ${a}   secondNum:${b} operator:${operator}`)
     switch (operator) {
         case '+':
             return sum(a, b);
@@ -39,19 +42,48 @@ function operate(a, b, operator) {
 }
 
 function displayDigits() {
+    let acu= '';
     digits.forEach((digit) => {
         digit.addEventListener('click', () => {
+            
             if (screen.textContent === '0') {
                 screen.textContent = '';
             }
             screen.textContent += digit.textContent;
-            fisrtNum = screen.textContent;
-            
+            console.log("operacion especial: " + operator)
+            operator === '' ? fisrtNum += digit.textContent : secondNum += digit.textContent;
+            // console.log(`${fisrtNum += digit.textContent}`)
+            // if (operator === ''){
+            //     fisrtNum+=digit.textContent;
+                
+            // }
         });
     });
 }
 
+function displayOpertaros() {
+    operators.forEach((op) => {
+        op.addEventListener('click', () => {
+            operator=op.textContent;
+            screen.textContent+= op.textContent;
+        })
+    })
+}
+
+equal.addEventListener('click', () => {
+    if (operator && secondNum) {
+        const result = operate(parseFloat(fisrtNum), parseFloat(secondNum), operator);
+        screen.textContent = result;
+
+    }
+    operator='';
+}
+);
+
+
+
 displayDigits();
+displayOpertaros();
 
 console.log(operate(4, 2, '-'));
 

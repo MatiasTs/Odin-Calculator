@@ -38,6 +38,17 @@ body {
   outline: none;
 }
 
+#past{
+  width: 100%;
+  height: 40px;
+  font-size: 1.2em;
+  text-align: right;
+  padding: 5px 10px;
+  border: none;
+  outline: none; 
+  color: #727377;
+}
+
 .keys {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

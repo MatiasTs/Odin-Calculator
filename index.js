@@ -7,6 +7,7 @@ const screen = document.getElementById('screen');
 const operators = document.querySelectorAll('.operator');
 const equal = document.getElementById('equal');
 const clear = document.querySelector('.clear');
+const past = document.getElementById('past')
 
 function sum(a, b) {
     return a + b;
@@ -73,6 +74,9 @@ function displayDigits() {
 function displayOpertaros() {
     operators.forEach((op) => {
         op.addEventListener('click', () => {
+            if(operator!==''){
+                getResult();
+            }
             operator=op.textContent;
             screen.textContent+= op.textContent;
         })
@@ -85,9 +89,16 @@ clear.addEventListener('click', () => {
     result = '';
     operator = '';
     screen.textContent = '';
+    past.textContent = '';
 })
 
 equal.addEventListener('click', () => {
+   getResult(); 
+}
+);
+
+function getResult(){
+    past.textContent = `${fisrtNum}  ${operator}  ${secondNum}`
     if (operator && secondNum) {
         result = operate(parseFloat(fisrtNum), parseFloat(secondNum), operator);
         screen.textContent = result;
@@ -97,8 +108,6 @@ equal.addEventListener('click', () => {
     operator='';
     secondNum='';
 }
-);
-
 
 
 displayDigits();
